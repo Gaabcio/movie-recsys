@@ -14,7 +14,8 @@ from recommendation import (
     get_similar_movies_by_title,
     recommend_for_user_by_picked_titles,
     hybrid_recommendations,
-    deep_learning_recommendations,
+    statistic_embedding_recommendations
+,
 )
 
 st.set_page_config(
@@ -47,7 +48,7 @@ with st.sidebar:
     st.header("Konfiguracja Top-N")
     
     st.subheader("Dane")
-    data_dir = st.text_input("Katalog danych", value="ml-latest-small")
+    data_dir = st.text_input("Katalog danych", value="MovieLens-Small")
     download = st.checkbox("Pobierz dane jeśli brak", value=False)
     btn_load = st.button("Wczytaj dane", type="primary")
     
@@ -247,7 +248,7 @@ else:
             # Wybór metody rekomendacji
             rec_type = st.radio(
                 "Wybierz metodę rekomendacji:",
-                ("Content-based", "Hybrid", "Deep Learning (embedding)"),
+                ("Content-based", "Hybrid", "Statystyka(embedding)"),
                 index=0
             )
             
@@ -275,15 +276,15 @@ else:
                     # Pomijanie znaków specjalnych
                     safe_picked = [re.escape(t) for t in picked]
                     
-                    # Deep learning
-                    if rec_type == "Deep Learning (embedding)":
-                        recs_dl = deep_learning_recommendations(safe_picked, movies, ratings, 
+                    # Stastyka
+                    if rec_type == "Statystyka (embedding)":
+                        recs_dl = statistic_embedding_recommendations(safe_picked, movies, ratings, 
                                                                topn=int(rec_topn))
                         
                         if recs_dl.empty:
                             st.info("Brak rekomendacji DL dla wybranych tytułów.")
                         else:
-                            st.subheader("Rekomendacje Deep Learning (embedding)")
+                            st.subheader("Rekomendacje Statystyczne (embedding)")
                             for i, row in recs_dl.iterrows():
                                 col_a, col_b = st.columns([3, 1])
                                 col_a.write(f"**Tytuł:** {row['title']}")

@@ -13,17 +13,26 @@ import seaborn as sns
 import joblib
 
 DATA_URL = "https://files.grouplens.org/datasets/movielens/ml-latest-small.zip"
-DATA_DIR = "ml-latest-small"
+DATA_DIR = "MovieLens-small"
 
 def download_and_extract(url=DATA_URL, target_dir=DATA_DIR):
     if os.path.exists(target_dir):
         print(f"{target_dir} już istnieje — pomijam pobieranie.")
         return
+ 
     print("Pobieram MovieLens (ml-latest-small)...")
     r = requests.get(url)
     z = zipfile.ZipFile(io.BytesIO(r.content))
+ 
+    # Rozpakuj do katalogu docelowego
     z.extractall()
-    print("Pobrano i rozpakowano.")
+ 
+    # MovieLens zawsze tworzy ml-latest-small → zmieniamy nazwę
+    extracted_dir = "ml-latest-small"
+    if extracted_dir != target_dir:
+        os.rename(extracted_dir, target_dir)
+ 
+    print(f"Pobrano i rozpakowano do: {target_dir}")
 
 def load_dfs(data_dir=DATA_DIR):
     movies = pd.read_csv(os.path.join(data_dir, "movies.csv"))
@@ -253,7 +262,7 @@ def hybrid_recommendations(
     )
 
 
-def deep_learning_recommendations(picked_titles, movies, ratings, topn=10, embedding_size=8, random_seed=42):
+def statistic_embedding_recommendations(picked_titles, movies, ratings, topn=10, embedding_size=8, random_seed=42):
     """
     - picked_titles: lista tytułów wybranych przez użytkownika (częściowe dopasowanie)
     - movies, ratings: oryginalne dane
@@ -350,9 +359,9 @@ if __name__ == "__main__":
         joblib.dump((movies_cb, tfidf_matrix, tf), os.path.join(args.data_dir, "content_model_joblib.pkl"))
         print("\nZapisano content-based model do content_model_joblib.pkl")
 
-    print("\nPrzykład rekomendacji deep learning (prosty model embeddingowy):")
+    print("\nPrzykład rekomendacji statystycznej (prosty model embeddingowy):")
     picked = ["Toy Story", "Godfather"]
-    recs_dl = deep_learning_recommendations(picked, movies, ratings, topn=10)
+    recs_dl = statistic_embedding_recommendations(picked, movies, ratings, topn=10)
     if not recs_dl.empty:
         print(recs_dl.to_string(index=False))
     else:
