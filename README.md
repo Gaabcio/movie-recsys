@@ -1,4 +1,4 @@
-# Movie Recommendation System
+# System rekomendacji filmów
 
 System rekomendacji filmów oparty na danych MovieLens, wykorzystujący różne algorytmy rekomendacyjne z interaktywnym interfejsem webowym.
 
