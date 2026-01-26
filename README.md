@@ -1,8 +1,8 @@
-# 🎬 Movie Recommendation System
+# Movie Recommendation System
 
 System rekomendacji filmów oparty na danych MovieLens, wykorzystujący różne algorytmy rekomendacyjne z interaktywnym interfejsem webowym.
 
-## 📋 Opis projektu
+## Opis projektu
 
 MovieLens Content-based Recommender to system rekomendacji filmów, który umożliwia: 
 - **Wyszukiwanie podobnych filmów** na podstawie wybranego tytułu
@@ -13,17 +13,17 @@ MovieLens Content-based Recommender to system rekomendacji filmów, który umoż
 
 System wykorzystuje techniki content-based filtering oraz collaborative filtering, analizując gatunki filmów, tagi użytkowników i historię ocen.
 
-## ✨ Funkcjonalności
+## Funkcjonalności
 
-- ✅ **Top-N najpopularniejszych filmów** – na podstawie liczby ocen
-- ✅ **Top-N najwyżej ocenianych filmów** – z konfigurowalnymi progami minimalnej liczby ocen
-- ✅ **Rekomendacje content-based** – wyszukiwanie podobnych filmów na podstawie gatunków i tagów
-- ✅ **Rekomendacje dla użytkownika** – spersonalizowane sugestie na podstawie wybranych tytułów
-- ✅ **Hybrydowe rekomendacje** – łączenie różnych metod
-- ✅ **Deep learning recommendations** – zaawansowane modele uczenia głębokiego
-- ✅ **Interaktywny interfejs Streamlit** – łatwy w obsłudze UI z wizualizacjami
+- **Top-N najpopularniejszych filmów** – na podstawie liczby ocen
+- **Top-N najwyżej ocenianych filmów** – z konfigurowalnymi progami minimalnej liczby ocen
+- **Rekomendacje content-based** – wyszukiwanie podobnych filmów na podstawie gatunków i tagów
+- **Rekomendacje dla użytkownika** – spersonalizowane sugestie na podstawie wybranych tytułów
+- **Hybrydowe rekomendacje** – łączenie różnych metod
+- **Deep learning recommendations** – zaawansowane modele uczenia głębokiego
+- **Interaktywny interfejs Streamlit** – łatwy w obsłudze UI z wizualizacjami
 
-## 🛠️ Technologie
+## Technologie
 
 - **Python** – język programowania
 - **Streamlit** – framework do budowy interfejsu webowego
@@ -33,7 +33,7 @@ System wykorzystuje techniki content-based filtering oraz collaborative filterin
 - **Matplotlib & Seaborn** – wykresy statystyczne
 - **Joblib** – serializacja modeli
 
-## 📦 Instalacja
+## Instalacja
 
 ### Wymagania
 - Python 3.8+
@@ -59,7 +59,7 @@ streamlit run app.py
 
 Aplikacja uruchomi się domyślnie pod adresem `http://localhost:8501`
 
-## 📊 Dane
+## Dane
 
 Projekt wykorzystuje zbiór danych **MovieLens** (ml-latest-small):
 - ~9,700 filmów
@@ -101,7 +101,7 @@ Moduł zawiera funkcje do:
 - `hybrid_recommendations()` – rekomendacje hybrydowe
 - `deep_learning_recommendations()` – zaawansowane rekomendacje z DL
 
-## 📁 Struktura projektu
+## Struktura projektu
 
 ```
 movie-recsys/
@@ -109,7 +109,7 @@ movie-recsys/
 ├── recommendation.py       # Moduł z algorytmami rekomendacyjnymi
 ├── requirements.txt        # Zależności projektu
 ├── . gitattributes         # Konfiguracja Git
-└── ml-latest-small/       # Katalog z danymi (generowany automatycznie)
+└── ml-latest-small/        # Katalog z danymi (generowany automatycznie)
     ├── movies.csv
     ├── ratings.csv
     └── tags.csv
